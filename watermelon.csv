@@ -1,0 +1,18 @@
+color,root,sound,texture,umbilicus,surface,density,sugar,ripe
+green,curly,muffled,clear,hollow,hard,0.697,0.46,TRUE
+dark,curly,dull,clear,hollow,hard,0.774,0.376,TRUE
+dark,curly,muffled,clear,hollow,hard,0.634,0.264,TRUE
+green,curly,dull,clear,hollow,hard,0.608,0.318,TRUE
+light,curly,muffled,clear,hollow,hard,0.556,0.215,TRUE
+green,slightly curly,muffled,clear,slightly hollow,soft,0.403,0.237,TRUE
+dark,slightly curly,muffled,slightly blurry,slightly hollow,soft,0.481,0.149,TRUE
+dark,slightly curly,muffled,clear,slightly hollow,hard,0.437,0.211,TRUE
+dark,slightly curly,dull,slightly blurry,slightly hollow,hard,0.666,0.091,FALSE
+green,straight,dull,clear,flat,soft,0.243,0.267,FALSE
+light,straight,dull,blurry,flat,hard,0.245,0.057,FALSE
+light,curly,muffled,blurry,flat,soft,0.343,0.099,FALSE
+green,slightly curly,muffled,slightly blurry,hollow,hard,0.639,0.161,FALSE
+light,slightly curly,dull,slightly blurry,hollow,hard,0.657,0.198,FALSE
+dark,slightly curly,muffled,clear,slightly hollow,soft,0.36,0.37,FALSE
+light,curly,muffled,blurry,flat,hard,0.593,0.042,FALSE
+green,curly,dull,slightly blurry,slightly hollow,hard,0.719,0.103,FALSE
