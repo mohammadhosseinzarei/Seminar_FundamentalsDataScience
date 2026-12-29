@@ -1,3 +1,5 @@
+# # درخت تصمیم
+
 import numpy as np
 import pandas as pd
 
@@ -109,6 +111,7 @@ print(Gain("Age", "Buy", "Yes", "No"))
 
 print(f"Information Gain of Income:")
 print(Gain("Income", "Buy", "Yes", "No"))
+
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -126,11 +129,12 @@ from sklearn.metrics import classification_report, confusion_matrix
 print(confusion_matrix(y_test, y_pred))
 print(classification_report(y_test, y_pred))
 
-
+# # بیز ساده
 
 import numpy as np 
 import matplotlib.pyplot as plt
 import pandas as pd
+
 df=pd.read_csv("watermelon.csv")
 cont_rT=np.count_nonzero(df['ripe']==True)/len(df['ripe'])
 cont_rf=np.count_nonzero(df['ripe']==False)/len(df['ripe'])
@@ -165,6 +169,7 @@ p_false = (cont_rf
 print(f"P(ripe=True)  ≈ {p_true:.3f}")
 print(f"P(ripe=False) ≈ {p_false:.2e}")
 print("ripe =", p_true > p_false)
+
 # وارد کردن کتابخانه‌ها
 import numpy as np
 import matplotlib.pyplot as plt
@@ -203,9 +208,13 @@ y_pred = classifier.predict(X_test)
 from sklearn.metrics import classification_report, confusion_matrix
 print(confusion_matrix(y_test, y_pred))
 print(classification_report(y_test, y_pred))
+
+# # رگرسیون خطی
+
 import numpy as np
 from sklearn.linear_model import LinearRegression
-import matplotlib.pyplot as plt 
+import matplotlib.pyplot as plt
+
 x=np.array([1, 2, 3, 4, 5])
 y=np.array([1, 2, 1.3, 3.75, 2.25])
 def mean(x, y):
@@ -230,7 +239,8 @@ def parhat(x, y):
     return beta_hat, alpha_hat
 x_bar, y_bar=mean(x, y)
 print(f"x bar ={x_bar:.2f}\ny bar= {y_bar:.2f}\nvar x = {var(x):.2f}\ncor = {cov(x,y):.2f}\nalpha_hat = {parhat(x, y)[1]:.2f}\nbeta_hat = {parhat(x, y)[0]}")
-print(f'y_hat= {parhat(x, y)[1]:.2f} - {parhat(x, y)[0]}*x') 
+print(f'y_hat= {parhat(x, y)[1]:.2f} - {parhat(x, y)[0]}*x')
+
 x=[[1.0], [2.0], [3.0], [4.0], [5.0]]
 y=[1.00, 2.00, 1.30, 3.75, 2.25]
 print(np.shape(x))
@@ -245,6 +255,9 @@ plt.plot(x, y)
 plt.plot(x, yhat)
 plt.legend(["model real", "model pridection"])
 plt.show()
+
+# # رگرسیون  چند جمله ای برای برای مثال از درجه دو 
+
 import numpy as np
 import matplotlib.pyplot as plt
 def esti_B(X, y):
@@ -258,6 +271,7 @@ beta2=np.round(B[1:][1][0],2)
 print(f"coef= {B[1:]}\nintercept= {B[0]}")
 print(f'beta0 = {beta0}\nbeta1 = {beta1}\nbeta2 = {beta2}')
 print(f'model pridection={beta0} + ({beta1})*x_1 + {beta2}*x_2  ')
+
 import matplotlib.pyplot as plt
 X=[[3], [4], [5], [6], [7]]
 Y=[2.5, 3.2, 3.8, 6.5, 11.5]
@@ -295,24 +309,16 @@ plt.plot(X, Y)
 plt.plot(X, pridy)
 plt.legend(["model real", "modle pridection"])
 plt.show()
+
+# # رگرسیون خطی چندگانه
+
+import numpy as np
 import matplotlib.pyplot as plt
-x=[[1.0], [2.0], [3.0], [4.0], [5.0]]
-y=[1.00, 2.00, 1.30, 3.75, 2.25]
 from sklearn.linear_model import LinearRegression
-from sklearn.preprocessing import PolynomialFeatures
-poly_reg=PolynomialFeatures(degree=2)
-X_poly=poly_reg.fit_transform(X)
-lin_reg2=LinearRegression()
-fit=lin_reg2.fit(X_poly, Y)
-print(f"intercept= {fit.intercept_}\ncoef= {fit.coef_}")
-X1=[1, 2, 3, 4, 5]
-X2=[1, 4, 9, 16, 25]
-pridy=fit.intercept_+[fit.coef_[1]*X1[i] for i in range(len(X1))]+[fit.coef_[2]*X2[i] for i in range(len(X2))]
-print(pridy)
-plt.plot(X, Y)
-plt.plot(X, pridy)
-plt.legend(["model real", "modle pridection"])
-plt.show()
+
+def esti_B(X, y):
+    return np.linalg.inv(np.matrix(X.T@X))@X.T@y
+
 X=np.array([[1, 1, 1], [1, 1, 2], [1, 2, 2], [1, 0, 1]])
 y=np.array([[3.25], [6.5], [3.5], [5.0]])
 B=np.array(esti_B(X, y))
@@ -322,6 +328,7 @@ beta2=np.round(B[1:][1][0],2)
 print(f"coef= {B[1:]}\nintercept= {B[0]}")
 print(f'beta0 = {beta0}\nbeta1 = {beta1}\nbeta2 = {beta2}')
 print(f'model pridection={beta0} + ({beta1})*x_1 + {beta2}*x_2 ')
+
 X=[[1,1], [1, 2], [2, 2], [0, 1]]
 Y=[3.25, 6.5, 3.5, 5.0]
 lr=LinearRegression()
@@ -340,6 +347,408 @@ ax.set_xlabel("X1")
 ax.set_ylabel("X2")
 ax.set_zlabel("Y")
 plt.show()
+
+# # رگرسیون لجستیک در یادگیری ماشین
+#
+# رگرسیون لجستیک یک الگوریتم **یادگیری ماشین نظارت‌شده (Supervised Learning)** است که برای مسائل **طبقه‌بندی (Classification)** استفاده می‌شود.
+#
+# برخلاف رگرسیون خطی که مقدارهای پیوسته را پیش‌بینی می‌کند، رگرسیون لجستیک معمولاً **احتمال تعلق یک ورودی به یک کلاس** را محاسبه می‌کند.
+#
+# در حالت دودویی، خروجی می‌تواند یکی از دو مقدار باشد، مانند:
+#
+# - `0` یا `1`
+# - `Yes` یا `No`
+# - `True` یا `False`
+#
+# برای تبدیل خروجی خام مدل به یک مقدار احتمال بین ۰ و ۱، از **تابع سیگموید (Sigmoid Function)** استفاده می‌شود.
+#
+# ---
+#
+# ## انواع رگرسیون لجستیک
+#
+# ### 1. رگرسیون لجستیک دودویی (Binomial Logistic Regression)
+#
+# زمانی استفاده می‌شود که متغیر هدف فقط دو کلاس داشته باشد.
+#
+# مثلاً:
+#
+# - قبول / رد
+# - بیمار / سالم
+# - 0 / 1
+#
+# ---
+#
+# ### 2. رگرسیون لجستیک چندجمله‌ای (Multinomial Logistic Regression)
+#
+# زمانی استفاده می‌شود که متغیر هدف دارای سه یا بیشتر کلاس **بدون ترتیب ذاتی** باشد.
+#
+# مثلاً:
+#
+# - گربه
+# - سگ
+# - گوسفند
+#
+# در این حالت معمولاً از **تابع Softmax** استفاده می‌شود.
+#
+# ---
+#
+# ### 3. رگرسیون لجستیک ترتیبی (Ordinal Logistic Regression)
+#
+# زمانی استفاده می‌شود که کلاس‌ها دارای یک ترتیب طبیعی باشند.
+#
+# مثلاً:
+#
+# - کم
+# - متوسط
+# - زیاد
+#
+# در این حالت ترتیب بین کلاس‌ها اهمیت دارد.
+#
+# ---
+#
+# ## فرضیات رگرسیون لجستیک
+#
+# ### 1. مستقل بودن مشاهدات
+#
+# هر مشاهده باید مستقل از مشاهدات دیگر باشد.
+#
+# ### 2. متغیر وابسته دودویی
+#
+# در حالت معمول، متغیر هدف دو مقدار مانند `0` و `1` دارد.
+#
+# ### 3. خطی بودن Log-Odds
+#
+# متغیرهای مستقل باید رابطه‌ای خطی با **Log-Odds** متغیر وابسته داشته باشند.
+#
+# ### 4. نبود داده‌های پرت شدید
+#
+# داده‌های پرت شدید می‌توانند برآورد ضرایب مدل را تحت تأثیر قرار دهند.
+#
+# ### 5. اندازه نمونه مناسب
+#
+# داشتن تعداد مشاهدات کافی می‌تواند باعث برآوردهای پایدارتر و قابل‌اعتمادتر شود.
+#
+# ---
+#
+# # تابع Sigmoid
+#
+# تابع سیگموید یکی از اجزای اصلی رگرسیون لجستیک است.
+#
+# این تابع خروجی خام مدل را به مقداری بین `0` و `1` تبدیل می‌کند.
+#
+# فرمول تابع سیگموید:
+#
+# $$
+# \sigma(z)=\frac{1}{1+e^{-z}}
+# $$
+#
+# که در آن:
+#
+# $$
+# z=w^Tx+b
+# $$
+#
+# بنابراین:
+#
+# $$
+# \hat{y}=\sigma(w^Tx+b)
+# $$
+#
+# مقدار $\hat{y}$ را می‌توان به‌عنوان احتمال تعلق ورودی به کلاس ۱ در نظر گرفت.
+#
+# ### ویژگی‌های تابع Sigmoid
+#
+# وقتی:
+#
+# $$
+# z\rightarrow+\infty
+# $$
+#
+# آنگاه:
+#
+# $$
+# \sigma(z)\rightarrow1
+# $$
+#
+# و وقتی:
+#
+# $$
+# z\rightarrow-\infty
+# $$
+#
+# آنگاه:
+#
+# $$
+# \sigma(z)\rightarrow0
+# $$
+#
+# در نتیجه:
+#
+# $$
+# 0<\sigma(z)<1
+# $$
+#
+# ---
+#
+# ## آستانه تصمیم‌گیری
+#
+# معمولاً از مقدار `0.5` به‌عنوان آستانه استفاده می‌کنیم.
+#
+# اگر:
+#
+# $$
+# P(y=1|x)\geq0.5
+# $$
+#
+# آنگاه نمونه را کلاس ۱ در نظر می‌گیریم.
+#
+# اگر:
+#
+# $$
+# P(y=1|x)<0.5
+# $$
+#
+# آنگاه نمونه را کلاس ۰ در نظر می‌گیریم.
+#
+# ---
+#
+# # نحوه کار رگرسیون لجستیک
+#
+# ابتدا یک ترکیب خطی از ویژگی‌های ورودی محاسبه می‌کنیم:
+#
+# $$
+# z=w^Tx+b
+# $$
+#
+# یا به‌صورت بازشده:
+#
+# $$
+# z=w_1x_1+w_2x_2+\cdots+w_mx_m+b
+# $$
+#
+# که در آن:
+#
+# - $x_j$ = ویژگی $j$ام
+# - $w_j$ = وزن مربوط به ویژگی $j$ام
+# - $b$ = بایاس یا عرض از مبدأ
+# - $z$ = خروجی خام مدل
+#
+# سپس مقدار $z$ وارد تابع Sigmoid می‌شود:
+#
+# $$
+# p(x)=\sigma(z)
+# $$
+#
+# بنابراین:
+#
+# $$
+# p(x)=\frac{1}{1+e^{-(w^Tx+b)}}
+# $$
+#
+# این مقدار احتمال کلاس ۱ است.
+#
+# برای کلاس ۰:
+#
+# $$
+# P(y=0|x)=1-p(x)
+# $$
+#
+# ---
+#
+# # معادله رگرسیون لجستیک و Odds
+#
+# در رگرسیون لجستیک، نسبت احتمال وقوع یک رویداد به احتمال عدم وقوع آن را **Odds** می‌نامیم:
+#
+# $$
+# \text{Odds}=\frac{p(x)}{1-p(x)}
+# $$
+#
+# در مدل لجستیک داریم:
+#
+# $$
+# \frac{p(x)}{1-p(x)}=e^{w^Tx+b}
+# $$
+#
+# با گرفتن لگاریتم طبیعی:
+#
+# $$
+# \log\left(\frac{p(x)}{1-p(x)}\right)=w^Tx+b
+# $$
+#
+# عبارت سمت چپ را **Log-Odds** یا **Logit** می‌نامیم.
+#
+# پس:
+#
+# $$
+# \boxed{
+# \text{Logit}(p)=w^Tx+b
+# }
+# $$
+#
+# یعنی رگرسیون لجستیک در واقع **Log-Odds را به‌صورت خطی با ویژگی‌های ورودی مدل می‌کند.**
+#
+# ---
+#
+# # تابع Likelihood در رگرسیون لجستیک
+#
+# هدف ما این است که وزن‌های $w$ و بایاس $b$ را طوری پیدا کنیم که **احتمال مشاهده داده‌های واقعی بیشینه شود.**
+#
+# برای هر مشاهده $i$ داریم:
+#
+# $$
+# p_i=P(y_i=1|x_i)
+# $$
+#
+# اگر:
+#
+# $$
+# y_i=1
+# $$
+#
+# احتمال مشاهده کلاس واقعی برابر $p_i$ است.
+#
+# اگر:
+#
+# $$
+# y_i=0
+# $$
+#
+# احتمال مشاهده کلاس واقعی برابر:
+#
+# $$
+# 1-p_i
+# $$
+#
+# است.
+#
+# بنابراین می‌توانیم هر دو حالت را در یک عبارت بنویسیم:
+#
+# $$
+# p_i^{y_i}(1-p_i)^{1-y_i}
+# $$
+#
+# برای تمام مشاهدات، تابع Likelihood برابر است با:
+#
+# $$
+# L(w,b)=
+# \prod_{i=1}^{n}
+# p_i^{y_i}(1-p_i)^{1-y_i}
+# $$
+#
+# هدف:
+#
+# $$
+# \boxed{
+# \max_{w,b} L(w,b)
+# }
+# $$
+#
+# یعنی پارامترهای $w$ و $b$ را طوری انتخاب کنیم که احتمال مشاهده داده‌های موجود بیشترین مقدار ممکن شود.
+#
+# ---
+#
+# # Log-Likelihood
+#
+# چون در تابع Likelihood تعداد زیادی احتمال در یکدیگر ضرب می‌شوند، گرفتن لگاریتم طبیعی محاسبات را ساده‌تر می‌کند.
+#
+# تابع Log-Likelihood:
+#
+# $$
+# \ell(w,b)
+# =
+# \sum_{i=1}^{n}
+# \left[
+# y_i\log(p_i)
+# +
+# (1-y_i)\log(1-p_i)
+# \right]
+# $$
+#
+# هدف همچنان بیشینه کردن این تابع است:
+#
+# $$
+# \boxed{
+# \max_{w,b}\ell(w,b)
+# }
+# $$
+#
+# ---
+#
+# # گرادیان تابع Log-Likelihood
+#
+# برای پیدا کردن بهترین $w$ و $b$ می‌توان از **Gradient Ascent** استفاده کرد.
+#
+# گرادیان نسبت به وزن $w_j$ برابر است با:
+#
+# $$
+# \boxed{
+# \frac{\partial \ell}{\partial w_j}
+# =
+# \sum_{i=1}^{n}
+# (y_i-p_i)x_{ij}
+# }
+# $$
+#
+# که در آن:
+#
+# - $y_i$ = مقدار واقعی
+# - $p_i$ = احتمال پیش‌بینی‌شده توسط مدل
+# - $x_{ij}$ = مقدار ویژگی $j$ام برای مشاهده $i$
+# - $w_j$ = وزن مربوط به ویژگی $j$ام
+#
+# بنابراین می‌توانیم گرادیان را به‌صورت مفهومی این‌طور ببینیم:
+#
+# $$
+# \text{Gradient}
+# =
+# \sum
+# (\text{واقعی}-\text{پیش‌بینی})
+# \times
+# \text{ویژگی}
+# $$
+#
+# سپس در Gradient Ascent پارامترها در جهت افزایش Log-Likelihood به‌روزرسانی می‌شوند:
+#
+# $$
+# w_j
+# \leftarrow
+# w_j+
+# \eta
+# \frac{\partial\ell}{\partial w_j}
+# $$
+#
+# که $\eta$ همان **Learning Rate** است.
+#
+# برای بایاس نیز:
+#
+# $$
+# \frac{\partial\ell}{\partial b}
+# =
+# \sum_{i=1}^{n}(y_i-p_i)
+# $$
+#
+# در نتیجه:
+#
+# $$
+# b
+# \leftarrow
+# b+
+# \eta
+# \frac{\partial\ell}{\partial b}
+# $$
+#
+# ### ایده اصلی
+#
+# در نهایت، الگوریتم به‌صورت تکراری $w$ و $b$ را تغییر می‌دهد تا:
+#
+# $$
+# \text{Log-Likelihood}\uparrow
+# $$
+#
+# یعنی احتمال داده‌هایی که واقعاً مشاهده شده‌اند، تا حد ممکن افزایش پیدا کند.
+#
+# رفرنس : https://www.geeksforgeeks.org/machine-learning/understanding-logistic-regression/
+
 import numpy as np
 #from sklearn.linear_model import LinearRegression استفاده از کتابخانه
 from matplotlib.pylab import plt
@@ -382,3 +791,20 @@ plt.plot(x, y_rel1)
 plt.plot(x, y_rel2)
 plt.legend(["ponit data", "model logsticregression",  "model liner", "Initial Prediction w=0", f"w={np.round(wnew, 2)}", f"w={np.round(wnew1, 2)}"])
 plt.show()
+
+from sklearn.model_selection import train_test_split
+from sklearn import datasets, linear_model, metrics
+
+digits = datasets.load_digits()
+
+X = digits.data
+y = digits.target
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4, random_state=1)
+
+reg = linear_model.LogisticRegression(max_iter=10000, random_state=0)
+reg.fit(X_train, y_train)
+
+y_pred = reg.predict(X_test)
+
+print(f"Logistic Regression model accuracy: {metrics.accuracy_score(y_test, y_pred) * 100:.2f}%")
